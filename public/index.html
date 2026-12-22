@@ -1,0 +1,330 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Page Information -->
+  <title>Hungry Monster | Discover Delicious Recipes</title>
+  <meta name="description"
+    content="Explore delicious meals, discover recipes, find ingredients and watch cooking tutorials with Hungry Monster." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <script
+    src="https://kit.fontawesome.com/66dd9afb8d.js"
+    crossorigin="anonymous">
+  </script>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+    crossorigin="anonymous" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="output.css" />
+</head>
+
+<body onload="firstload()">
+
+  <!-- =====================================
+       NAVBAR
+  ====================================== -->
+
+  <header>
+    <nav
+      class="flex flex-row justify-around items-center my-2"
+      aria-label="Main navigation">
+
+      <div>
+        <a href="/" aria-label="Hungry Monster home">
+          <img
+            src="images/m.png"
+            class="w-16"
+            alt="Hungry Monster logo" />
+        </a>
+      </div>
+
+      <div id="authVerify"></div>
+
+    </nav>
+  </header>
+
+
+  <!-- =====================================
+       AUTHENTICATION SECTION
+  ====================================== -->
+
+  <div
+    id="auth"
+    class="hidden data-[active]:flex z-[9999] fixed w-full h-full justify-center items-center inset-0 bg-black bg-opacity-75 transition-all">
+
+    <!-- LOGIN FORM -->
+
+    <div
+      id="login"
+      data-active
+      class="data-[active]:block hidden w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+
+      <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+
+        <h2 class="text-xl font-medium leading-tight tracking-tight md:text-2xl text-black">
+          Sign in to your account
+        </h2>
+
+        <form class="space-y-4 md:space-y-6" id="loginForm">
+
+          <div>
+            <label
+              for="email"
+              class="block mb-2 text-sm font-medium text-black">
+              Your email
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              id="email"
+              autocomplete="email"
+              class="bg-white border border-gray-300 text-black sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="name@company.com"
+              required />
+          </div>
+
+          <div>
+            <label
+              for="password"
+              class="block mb-2 text-sm font-medium text-black">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              id="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="bg-white border border-gray-300 text-black sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              required />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full text-white bg-orange-600 hover:!text-black hover:scale-105 transform-gpu transition focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+            Sign in
+          </button>
+
+          <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+            Don't have an account yet?
+
+            <button
+              type="button"
+              onclick="showSignup()"
+              class="font-medium hover:underline text-black-500">
+              Sign up
+            </button>
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+
+
+    <!-- SIGNUP FORM -->
+
+    <div
+      id="signup"
+      class="data-[active]:block hidden w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+
+      <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+
+        <h2 class="text-xl font-medium leading-tight tracking-tight md:text-2xl text-black">
+          Create an account
+        </h2>
+
+        <form class="space-y-4 md:space-y-6" id="signupForm">
+
+          <div>
+            <label
+              for="signupEmail"
+              class="block mb-2 text-sm font-medium text-black">
+              Your email
+            </label>
+
+            <input
+              type="email"
+              name="email"
+              id="signupEmail"
+              autocomplete="email"
+              class="bg-white border border-gray-300 text-black sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="name@company.com"
+              required />
+          </div>
+
+          <div>
+            <label
+              for="signupPassword"
+              class="block mb-2 text-sm font-medium text-black">
+              Password
+            </label>
+
+            <input
+              type="password"
+              name="password"
+              id="signupPassword"
+              minlength="8"
+              maxlength="128"
+              autocomplete="new-password"
+              placeholder="••••••••"
+              class="bg-white border border-gray-300 text-black sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              required />
+          </div>
+
+          <div>
+            <label
+              for="confirmPassword"
+              class="block mb-2 text-sm font-medium text-black">
+              Confirm Password
+            </label>
+
+            <input
+              type="password"
+              name="confirmPassword"
+              id="confirmPassword"
+              minlength="8"
+              maxlength="128"
+              autocomplete="new-password"
+              placeholder="••••••••"
+              class="bg-white border border-gray-300 text-black sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              required />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full text-white bg-orange-600 hover:!text-black hover:scale-105 transform-gpu transition focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+            Sign Up
+          </button>
+
+          <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+            Already have an account?
+
+            <button
+              type="button"
+              onclick="showLogin()"
+              class="font-medium hover:underline text-black-500">
+              Login here
+            </button>
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main class="container">
+
+    <h1 class="visually-hidden">
+      Hungry Monster - Discover Recipes
+    </h1>
+
+    <!-- SEARCH SECTION -->
+
+    <section
+      class="search-field p-5"
+      aria-label="Search meals">
+
+      <form
+        class="d-flex justify-content-center"
+        role="search">
+
+        <i
+          class="fas fa-search d-none d-md-block"
+          aria-hidden="true">
+        </i>
+
+        <input
+          id="search-input"
+          class="form-control me-2 w-50 p-3"
+          type="search"
+          placeholder="Hungry?? Search Here..."
+          aria-label="Search for meals" />
+
+        <button
+          class="btn search-btn p-3 hover:scale-105 hover:bg-orange-600 transform-gpu transition"
+          type="submit">
+          Search
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- =====================================
+         MEAL COLLECTION
+    ====================================== -->
+
+    <section
+      id="meals-collection"
+      class="row g-5 text-center"
+      aria-label="Meal search results"
+      aria-live="polite"
+      aria-busy="false">
+    </section>
+
+
+    <!-- =====================================
+         RECIPE DETAILS POPUP
+    ====================================== -->
+
+    <div class="popUpCls" id="popUpId">
+
+      <div class="overLay"></div>
+
+      <div
+        class="popUp-Content-class"
+        id="popUp-Content-Id">
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+    crossorigin="anonymous">
+  </script>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
