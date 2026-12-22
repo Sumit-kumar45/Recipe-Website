@@ -1,120 +1,98 @@
 # 🍽️ Hungry Monster
 
-Welcome to **Hungry Monster**, a beginner-level recipe search website developed as a college project in 2024. It allows users to explore delicious meal recipes, view ingredient details, discover preparation instructions, and watch cooking videos — all in one place.
+### Food & Recipe Discovery Website | College Project — 2024
 
-The project was built to gain practical experience in frontend development, backend integration, working with MongoDB, and using third-party APIs.
+Hungry Monster is a food and recipe discovery website developed as a college project in 2024.
 
-## 🚀 Features
+The application allows users to search for meals, explore recipes, view ingredients and discover cooking tutorials. It was built to gain practical experience in frontend and backend web development, API integration and database connectivity.
 
-- 🔍 **Search Recipes:** Find meals by searching for their names.
-- 🍲 **Explore Recipes:** Display matching meals with images and names.
-- 📋 **Recipe Details:** View detailed recipe information in a popup.
-- 🥗 **Ingredients:** Explore ingredient lists and their measurements.
-- 👨‍🍳 **Preparation Instructions:** View available cooking instructions.
-- 🎥 **Recipe Videos:** Watch cooking videos through YouTube links when available.
-- 🔐 **User Authentication:** Basic user sign-up and login functionality using MongoDB.
-- 👤 **User Profile:** Display a simple profile area after login.
-- 📱 **Responsive Interface:** Designed using Bootstrap and CSS.
+## ✨ Features
+
+- 🔍 **Meal Search** — Search for meals using TheMealDB API.
+- 🍲 **Recipe Details** — View recipes, ingredients and measurements.
+- 🎥 **Cooking Tutorials** — Access available recipe videos.
+- 🔐 **User Authentication** — User registration and login.
+- 📱 **Responsive Design** — Browse the application across different screen sizes.
 
 ## 🛠️ Technologies Used
 
-**Frontend**
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-- Tailwind CSS
-- Font Awesome
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling |
+| Bootstrap 5 | Responsive layout |
+| Tailwind CSS | Utility-based styling |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Express.js | Server-side application |
+| MongoDB | Database |
+| TheMealDB API | Recipe and meal data |
+| Font Awesome | Icons |
 
-**Backend**
-- Node.js
-- Express.js
-
-**Database**
-- MongoDB
-
-**External API**
-- [TheMealDB API](https://www.themealdb.com/api.php) – Used to search for meals and retrieve recipe information.
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
-Hungry Monster/
-│
+Hungry-Monster/
+├── public/
+│   ├── images/
+│   ├── index.html
+│   ├── script.js
+│   ├── style.css
+│   └── output.css
 ├── index.js
 ├── package.json
-├── package-lock.json
-├── tailwind.config.js
-│
-└── public/
-    ├── index.html
-    ├── script.js
-    ├── style.css
-    ├── output.css
-    │
-    └── images/
-        └── m.png
+└── tailwind.config.js
 ```
 
-## 🔧 Prerequisites
+## 🚀 Getting Started
 
-Before running the project, make sure you have installed:
+### Prerequisites
 
-- **Node.js and npm:** [Download Node.js](https://nodejs.org/)
-- **MongoDB:** [MongoDB Installation Guide](https://www.mongodb.com/docs/manual/installation/)
+- Node.js
+- MongoDB
+- npm
 
-## 📦 Quick Start
+### Installation
 
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/Sumit-kumar45/hungry-monster.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd hungry-monster
-```
-
-**3. Install dependencies**
+1. Download or extract the original project ZIP.
+2. Open the project directory in your terminal.
+3. Install the dependencies:
 
 ```bash
 npm install
 ```
 
-**4. Start MongoDB**
-
-Make sure your local MongoDB server is running and the database connection is configured correctly.
-
-**5. Start the application**
+4. Configure the MongoDB connection according to the original project configuration.
+5. Start the development server:
 
 ```bash
-npm start
+npm run dev
 ```
 
-**6. Open in your browser**
+6. Open your browser:
 
 ```text
 http://localhost:8000
 ```
 
-*Note: The application uses the port configured in the backend.*
-
 ## 🎓 Project Background
 
-Hungry Monster was developed in **2024** as a college project to explore the fundamentals of full-stack web development.
+Hungry Monster was developed as a college project in 2024. It represents an important part of my learning journey in web development, helping me gain practical experience with frontend technologies, backend development, API integration and database operations.
 
-The main objective was to understand how frontend technologies, backend development, databases, and external APIs work together to create a functional web application.
+## 🔄 Project Evolution
 
-This project represents an early step in my journey as a developer and helped me gain practical experience with JavaScript, Node.js, Express.js, MongoDB, and API integration.
+This repository also contains a separate enhanced development branch.
+
+**[Explore the Enhanced Edition](https://github.com/Sumit-kumar45/Recipe-Website/tree/feature/hungry-monster-polish)**
+
+The original 2024 implementation is preserved on the `main` branch.
 
 ## 👨‍💻 Author
 
 **Sumitraj Kumar**
 
-- GitHub: [Sumit-kumar45](https://github.com/Sumit-kumar45)
+- GitHub: [@Sumit-kumar45](https://github.com/Sumit-kumar45)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository!
+*Originally developed as a college project in 2024.*
