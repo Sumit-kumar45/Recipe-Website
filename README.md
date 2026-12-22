@@ -1,120 +1,199 @@
-# 🍽️ Hungry Monster
+# 🍽️ Hungry Monster — Enhanced Edition
 
-Welcome to **Hungry Monster**, a beginner-level recipe search website developed as a college project in 2024. It allows users to explore delicious meal recipes, view ingredient details, discover preparation instructions, and watch cooking videos — all in one place.
+### A Food & Recipe Discovery Web Application
 
-The project was built to gain practical experience in frontend development, backend integration, working with MongoDB, and using third-party APIs.
+Hungry Monster is a food and recipe discovery application originally developed as a college project in 2024.
 
-## 🚀 Features
+This enhanced edition continues the original project with improvements to backend functionality, authentication, password security, session management and code quality.
 
-- 🔍 **Search Recipes:** Find meals by searching for their names.
-- 🍲 **Explore Recipes:** Display matching meals with images and names.
-- 📋 **Recipe Details:** View detailed recipe information in a popup.
-- 🥗 **Ingredients:** Explore ingredient lists and their measurements.
-- 👨‍🍳 **Preparation Instructions:** View available cooking instructions.
-- 🎥 **Recipe Videos:** Watch cooking videos through YouTube links when available.
-- 🔐 **User Authentication:** Basic user sign-up and login functionality using MongoDB.
-- 👤 **User Profile:** Display a simple profile area after login.
-- 📱 **Responsive Interface:** Designed using Bootstrap and CSS.
+The goal is to preserve the original concept while improving the implementation through practical development.
 
-## 🛠️ Technologies Used
+## ✨ Features
 
-**Frontend**
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-- Tailwind CSS
-- Font Awesome
+### 🍲 Recipe Discovery
 
-**Backend**
-- Node.js
-- Express.js
+- Search for meals using TheMealDB API.
+- Dynamically display meal search results.
+- View detailed recipe information.
+- Explore ingredients and measurements.
+- Watch available cooking tutorial videos.
 
-**Database**
-- MongoDB
+### 🔐 User Authentication
 
-**External API**
-- [TheMealDB API](https://www.themealdb.com/api.php) – Used to search for meals and retrieve recipe information.
+- User registration and login.
+- Email-based account identification.
+- Secure password hashing using Node.js `crypto.scrypt`.
+- Legacy SHA-512 password hash verification and migration.
+- Server-side session authentication.
+- MongoDB-backed session storage.
+- Persistent login sessions.
+- Secure logout and session destruction.
 
-## 📁 Project Structure
+### 🛡️ Security Improvements
+
+- Passwords are not stored as plain text.
+- HTTP-only session cookies.
+- SameSite cookie configuration.
+- Session regeneration after successful login.
+- Input validation.
+- Unique email constraint in MongoDB.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure |
+| CSS3 | Styling |
+| Bootstrap 5 | Responsive layout |
+| Tailwind CSS | Utility styling |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Express.js | Server and routing |
+| MongoDB | Database |
+| MongoDB Node.js Driver | Database connectivity |
+| express-session | Session management |
+| connect-mongo | MongoDB session storage |
+| TheMealDB API | Recipe information |
+| Font Awesome | Icons |
+
+## 📂 Project Structure
 
 ```text
-Hungry Monster/
-│
+Hungry-Monster/
+├── public/
+│   ├── images/
+│   │   └── m.png
+│   ├── index.html
+│   ├── script.js
+│   ├── style.css
+│   └── output.css
+├── .gitignore
 ├── index.js
 ├── package.json
 ├── package-lock.json
-├── tailwind.config.js
-│
-└── public/
-    ├── index.html
-    ├── script.js
-    ├── style.css
-    ├── output.css
-    │
-    └── images/
-        └── m.png
+└── tailwind.config.js
 ```
 
-## 🔧 Prerequisites
+## ⚙️ Installation and Setup
 
-Before running the project, make sure you have installed:
+### Prerequisites
 
-- **Node.js and npm:** [Download Node.js](https://nodejs.org/)
-- **MongoDB:** [MongoDB Installation Guide](https://www.mongodb.com/docs/manual/installation/)
+- Node.js
+- npm
+- MongoDB local installation or MongoDB connection URI
+- Git
 
-## 📦 Quick Start
-
-**1. Clone the repository**
+### 1. Clone the enhanced branch
 
 ```bash
-git clone https://github.com/Sumit-kumar45/hungry-monster.git
+git clone -b feature/hungry-monster-polish https://github.com/Sumit-kumar45/Recipe-Website.git
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the project
 
 ```bash
-cd hungry-monster
+cd Recipe-Website
 ```
 
-**3. Install dependencies**
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-**4. Start MongoDB**
+### 4. Configure environment variables
 
-Make sure your local MongoDB server is running and the database connection is configured correctly.
+Configure the following environment variables before starting the application.
 
-**5. Start the application**
+| Variable | Description |
+|---|---|
+| `PORT` | Server port (default: 8000) |
+| `MONGODB_URI` | MongoDB connection URI |
+| `MONGODB_DB` | Database name (default: hungry) |
+| `SESSION_SECRET` | Secret used to sign session cookies |
+| `NODE_ENV` | Application environment |
+
+Generate a secure session secret:
 
 ```bash
-npm start
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-**6. Open in your browser**
+Keep your session secret private. Never commit credentials or `.env` files to GitHub.
+
+### 5. Start the application
+
+```bash
+npm run dev
+```
+
+### 6. Open in your browser
 
 ```text
 http://localhost:8000
 ```
 
-*Note: The application uses the port configured in the backend.*
+## 🔌 Backend API Endpoints
 
-## 🎓 Project Background
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/signup` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| GET | `/me` | Check current login status |
+| POST | `/logout` | Destroy the current session |
+| GET | `/account` | Example protected route |
 
-Hungry Monster was developed in **2024** as a college project to explore the fundamentals of full-stack web development.
+## 🗄️ Database
 
-The main objective was to understand how frontend technologies, backend development, databases, and external APIs work together to create a functional web application.
+The application uses MongoDB for storing user account information and persistent login sessions.
 
-This project represents an early step in my journey as a developer and helped me gain practical experience with JavaScript, Node.js, Express.js, MongoDB, and API integration.
+**Database:** `hungry`
+
+**Collections:**
+
+- `users` — Stores user account information and password hashes.
+- `sessions` — Stores server-side login sessions.
+
+A unique index is created on user email addresses.
+
+## 🧪 Tested Functionality
+
+The following functionality has been manually tested:
+
+- User registration.
+- User login.
+- Password verification.
+- Session creation.
+- Login persistence after refreshing the page.
+- Profile display.
+- Logout.
+- Meal search and recipe details.
+
+## 🔄 Original College Project
+
+Hungry Monster was originally developed as a college project in 2024.
+
+The original implementation remains preserved on the `main` branch.
+
+**[Explore the Original 2024 Project](https://github.com/Sumit-kumar45/Recipe-Website/tree/main)**
+
+This enhanced edition is maintained independently on `feature/hungry-monster-polish`. It is not intended to replace or merge into the original branch.
+
+## 🚧 Future Improvements
+
+- Modular backend architecture.
+- Automated backend testing.
+- Improved error handling and validation.
+- Enhanced user profile functionality.
+- Additional recipe discovery features.
+- Production deployment improvements.
 
 ## 👨‍💻 Author
 
 **Sumitraj Kumar**
 
-- GitHub: [Sumit-kumar45](https://github.com/Sumit-kumar45)
+- GitHub: [@Sumit-kumar45](https://github.com/Sumit-kumar45)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository!
+*Originally developed in 2024. Enhanced through continued development and learning.*
